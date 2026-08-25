@@ -4,6 +4,7 @@ import { Request,Response } from "express";
 import tasks,{ITask} from "./models/Tasks";
 import mongoose from "mongoose";
 import dontenv from "dotenv";
+import { SignIn, SignUp } from "./Controller/authcontroller";
 
 dontenv.config();
 const app=Express();
@@ -58,5 +59,8 @@ mongoose.connect(MONGO_URI)
     res.status(500).json({ error: err.message });
   }
 });
+app.post('/api/auth/signup', SignUp);
+app.post('/api/auth/signin', SignIn);
+
 
  
